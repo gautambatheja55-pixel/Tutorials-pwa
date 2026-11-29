@@ -4,8 +4,26 @@ import { useState } from 'react';
 
 function TeacherDashboard(){
     const [activeTab,setActiveTab] = useState(0);
+    const renderScreen = () => {
+        switch (activeTab){
+            case 0:
+                return <div>Home Screen</div>
+            case 1:
+                return <div>Students Screen</div>
+            case 2:
+                return <div>Profile Screen</div>
+            case 3:
+                return <div>Settings Screen</div>
+            default:
+                return <div>Home Screen</div>
+        }
+    };
     return (
         <main className='dashboard'>
+            <div className='ambient-background'>
+                <div className='ambient-blob blob-blue'></div>
+                <div className='ambient-blob blob-purple'></div>
+            </div>
             <header className='dashboard-header'>
                 <div className='brand'>
                     <div className='brand-icon'>T</div>
@@ -13,7 +31,7 @@ function TeacherDashboard(){
                 </div>
             </header>
             <section className='dashboard-content'>
-               
+               {renderScreen()}
                 <div className='dashboard-welcome'>
                     <p>Teacher Dashboard</p>
                     <h1>Good Morning! if its morning :)</h1>
