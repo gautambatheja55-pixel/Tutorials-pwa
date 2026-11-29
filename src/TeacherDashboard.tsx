@@ -2,12 +2,76 @@ import './TeacherDashboard.css';
 import {House,Users,UserRound,Settings} from 'lucide-react';
 import { useState } from 'react';
 
+
+function HomeScreen(){
+    return (
+        <div className='home-screen'>
+            <div className='dashboard-welcome'>
+                <p>Teacher Dashboard</p>
+                <h1>Good morning</h1>
+                <span>Here's what we are upto</span>
+            </div>
+            <div className='home-sections'>
+                    <section className='home-card fees-card'>
+                        <div className='card-heading'>
+                            <div>
+                                <span className='card-label'>FINANCIAL OVERVIEW</span>
+                                <h2>Fee Management</h2>
+                            </div>
+                            <div className="card-icon">rs</div>
+                            </div>
+                            <div className='fee-amount'>
+                                <h3>rs20400</h3>
+                                <span>Collected this month</span>
+                            </div>
+                            <div className='fee-detals'>
+                                <div>
+                                    <span>Collected</span>
+                                    <span>rs24000</span>
+                                </div>
+                                <div>
+                                    <span>Pending</span>
+                                    <strong>rs5054</strong>
+                                </div>
+                            </div>
+                            <button className='card-action'>
+                                Manage fees <span>+</span>
+                            </button>
+                    </section>
+
+                    <section className='home-card tests-card'>
+                        <div className='card-heading'>
+                            <div>
+                                <span className='card-label'>Classrooom Updates</span>
+                                <h2>Test announcements</h2>
+                            </div>
+                            <div className='card-icon'>he</div>
+                        </div>
+                        <div className='test-details'>
+                            <span className='test-tag'>UPCOMING TEST</span>
+                            <h3>Maths</h3>
+                            <p>Polynomials ,Sunday</p>
+                        </div>
+                        <button className='card-action'>
+                            Manage announcements <span>+</span>
+                        </button>
+                    </section>
+                    
+                    <section className='home-card leaderboard-card'>
+                        <h2>Student Leaderboard</h2>
+                        <p>See how your students are performing.</p>
+                    </section>
+                
+            </div>
+        </div>
+    )
+}
 function TeacherDashboard(){
     const [activeTab,setActiveTab] = useState(0);
     const renderScreen = () => {
         switch (activeTab){
             case 0:
-                return <div>Home Screen</div>
+                return <HomeScreen/>;
             case 1:
                 return <div>Students Screen</div>
             case 2:
@@ -15,7 +79,7 @@ function TeacherDashboard(){
             case 3:
                 return <div>Settings Screen</div>
             default:
-                return <div>Home Screen</div>
+                return <HomeScreen/>;
         }
     };
     return (
