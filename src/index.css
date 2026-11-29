@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  font-family: 'DM Sans', sans-serif;
+  color: #17233b;
+  background: #f8f9fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: grayscale;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html,body,#root{
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,input {
+  font:inherit;
+}
+
+button{
+  cursor: pointer;
+}
+
+.login-page{
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 6%;
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #17233b;
+}
+
+.brand-icon{
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: black;
+  font-weight: 800;
+}
+
+.login-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+@media (max-width: 700px){
+  .login-content{
+    grid-template-columns: 1fr;
+    gap: 32px;
+    width: 100%;
+  }
+  .login-page{
+    padding: 24px;
+  }
+}
+
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
