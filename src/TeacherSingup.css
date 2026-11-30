@@ -1,0 +1,165 @@
+
+.signup-page{
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 6%;
+    color: #202020;
+}
+
+.signup-page .brand{
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.signup-page .brand-icon{
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #f5df91;
+    color: #292313;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.signup-content {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+.signup-heading{
+    margin-bottom: 25px;
+}
+
+.signup-eyebrow{
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #9a7b28;
+}
+
+.signup-card {
+    background:#ffffff;
+    border: 1px solid;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 
+    0 12px 40px rgba(40,35,15,0.055),
+    0 2px 8px rgba(40,35,15,0.025);
+}
+
+.signup-card form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signup-card label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #393939;
+    margin-top:7px;
+}
+
+.signup-card input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+    border: 1px solid;
+    border-radius: 12px;
+    background: #fafaf8;
+    color: #242424;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:border 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.signup-card input::placeholder{
+    color: #b0b0aa;
+}
+
+.signup-card input:focus{
+    background: #ffffff;
+    border-color: #d9b94f;
+    box-shadow: 0 0 0 4px rgba(245,223,145,0.25);
+}
+
+.signup-submit {
+    margin-top: 17px;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    background-color: #202020;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+
+.signup-back {
+    text-align: center;
+    font-size: 13px;
+    color: #858585;
+    margin: 24px 0 0;
+}
+
+.signup-back button{
+    border: none;
+    background: transparent;
+    color: #94731c;
+    font-weight: 800;
+    cursor: pointer;padding: 4px;
+}
+
+@media (max-width: 600px){
+    .signup-page {
+        padding: 22px 20px;
+    }
+    .signup-content{
+        max-width: 100%;
+        padding: 35px 0 ;
+    }
+    .signup-card{
+        padding: 25px 21px;
+        border-radius: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .signup-page *,
+    .signup-page *::before,
+    .signup-page *::after {
+        transition: none !important;
+    }
+}
+
+.login-promt{
+    text-align: center;
+    font-size: 13px;
+    color: #858585;
+    margin: 24px 0 0 ;
+}
+
+.signofgod{
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 4px;
+    color: #94731c;
+    font: inherit;
+}

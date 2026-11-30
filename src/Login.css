@@ -147,13 +147,15 @@
     box-shadow: 0 0 0 4px rgba(245,223,145,0.25);
 }
 
-.login-submit:hover{
-    background-color: #38352b;
-    transform: scale(0.98);
-}
-
-.login-submit:active {
-    transform: scale(0.98);
+.login-submit{
+    background-color: #202020;
+    border: none;
+    border-radius: 13px;
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 14px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .signup-prompt {

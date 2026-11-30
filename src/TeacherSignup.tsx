@@ -66,7 +66,7 @@ function TeacherSignup({onBackToLogin}: {onBackToLogin: () => void}){
                     </form>
                     {message && <p>{message}</p>}
                    <p className='login-promt'>
-                    Already have an account? <button type='button' onClick={onBackToLogin}>Sign in</button></p> 
+                    Already have an account? <button className="signofgod" type='button' onClick={onBackToLogin}>Sign in</button></p> 
                 </div>
             </section>
         </main>
