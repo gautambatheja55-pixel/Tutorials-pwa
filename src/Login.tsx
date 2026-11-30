@@ -39,6 +39,7 @@ function Login({
                 <div className='login-card'>
                     <p className='login-description'>Sign in to continue to your classroom</p>
                     <div className='login-switch'>
+                        <div className={`login-indicator ${loginType=== 'student' ? 'student' : ''}`}/>
                         <button className= {loginType === 'teacher' ? 'selected' : ''} 
                                 onClick={() => setLoginType('teacher')} 
                                 type="button">
