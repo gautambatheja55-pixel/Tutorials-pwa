@@ -1,7 +1,7 @@
 import './TeacherDashboard.css';
 import {House,Users,UserRound,Settings} from 'lucide-react';
 import { useState } from 'react';
-
+import Students  from './Students';
 
 function HomeScreen(){
     return (
@@ -26,16 +26,16 @@ function HomeScreen(){
                             </div>
                             <div className='fee-detals'>
                                 <div>
-                                    <span>Collected</span>
+                                    <span>Collected: </span>
                                     <span>rs24000</span>
                                 </div>
                                 <div>
-                                    <span>Pending</span>
+                                    <span>Pending: </span>
                                     <strong>rs5054</strong>
                                 </div>
                             </div>
                             <button className='card-action'>
-                                Manage fees <span>+</span>
+                                Manage fees - 
                             </button>
                     </section>
 
@@ -56,9 +56,10 @@ function HomeScreen(){
                             Manage announcements <span>+</span>
                         </button>
                     </section>
-                    
+
                     <section className='home-card leaderboard-card'>
                         <h2>Student Leaderboard</h2>
+                         <div className='card-icon'>1st</div>
                         <p>See how your students are performing.</p>
                     </section>
                 
@@ -73,7 +74,7 @@ function TeacherDashboard(){
             case 0:
                 return <HomeScreen/>;
             case 1:
-                return <div>Students Screen</div>
+                return <Students/>
             case 2:
                 return <div>Profile Screen</div>
             case 3:
@@ -96,11 +97,6 @@ function TeacherDashboard(){
             </header>
             <section className='dashboard-content'>
                {renderScreen()}
-                <div className='dashboard-welcome'>
-                    <p>Teacher Dashboard</p>
-                    <h1>Good Morning! if its morning :)</h1>
-                    <span>Here's what's happening in your classroom: </span>
-                </div>
             </section>
              <nav className='bottom-nav'>
                     <div className='nav-indicator' style={{transform: `translateX(${activeTab * 100}%)`

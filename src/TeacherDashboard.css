@@ -161,14 +161,14 @@ button{
 }
 
 .card-label{
-    font-size: 10px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: 1.4px;
 }
 
 .home-card h2{
     font-family: 'Courier New', Courier, monospace;
-    font-size: 20px;
+    font-size: 16px;
     margin: 7px 0 ;
 }
 
@@ -204,13 +204,13 @@ button{
 .fee-amount h3{
     font-size: 32px;
     margin: 0;
-    color: #292719;
+    color: #000000;
 }
 
 .fee-amount span,
 .fee-details span{
     font-size: 12px;
-    color: #71613b;
+    color: #000000;
 }
 
 .fee-details {
@@ -227,17 +227,18 @@ button{
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #92721b;
+    color: #020202;
 }
 
 .test-details h3 {
-    font-size: 23px;
+    font-size: 32px;
     margin: 9px 0 5px;
-    color: #817a69;
+    color: #000000;
+    font-weight: bold;
 }
 
 .test-details p {
-    color: #817a69;
+    color: #000000;
 }
 
 .card-action{
@@ -245,6 +246,9 @@ button{
     background: transparent;
     color: white;
     padding: 8px 0 ;
+    font-size: 24px;
+    letter-spacing: 1.4px;
+    margin-top: 7px;
 }
 
 .card-action span{
