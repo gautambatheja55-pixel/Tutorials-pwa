@@ -1,48 +1,49 @@
 // import './App.css';
-// import TeacherDashboard from "./TeacherDashboard";
 import Login from './Login';
 import TeacherSignup from './TeacherSignup';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase';
+import TeacherDashboard from './TeacherDashboard';
 
 function App(){
-    const [currentScreen,setCurrentScreen] = useState<'login' | 'signup'>('login');
+    const [currentScreen,setCurrentScreen] = useState<'checking' | 'login' | 'signup' | 'dashboard'>('checking');
+    useEffect(() => {
+      supabase.auth.getSession().then(({data: {session}}) => {
+        setCurrentScreen(session ? 'dashboard' : 'login');
+      });
+      const {data: {subscription}} =
+        supabase.auth.onAuthStateChange((_event, session) => {
+          setCurrentScreen(session ? 'dashboard' : 'login');
+        });
+        return () => subscription.unsubscribe();
+    },[]);
+
+    if (currentScreen === 'checking'){
+      return <p>Loading Tutorials...</p>
+    }
+
     return (
     <>
-      {currentScreen === 'login' ? (
-        <Login onCreateAccount={() => setCurrentScreen('signup')}/>
-      ) : (
+      {currentScreen === 'login' && (
+        <Login onCreateAccount={() => setCurrentScreen('signup')}
+        onLoginSuccess={() => setCurrentScreen('dashboard')}
+        />
+      )}
+
+      {currentScreen === 'signup' && (
+        <TeacherSignup onBackToLogin={() => setCurrentScreen('login')}/>
+      )}
+
+      {currentScreen === 'signup' && (
         <TeacherSignup onBackToLogin={() => setCurrentScreen('login')}/>
 
       )}
-    </>
+
+      {currentScreen ==='dashboard' && (
+        <TeacherDashboard/>
+      )}
+      </>
     );
-  // return (
-  //   <main className='login-page'>
-  //     <header className="brand">
-  //       <div className="brand-icon">T</div>
-  //       <span>tutorials</span>
-  //     </header>
-  //     <section className='login-content'>
-  //       <div className='welcome'>
-  //         <span className="eyebrow">Best Tuition yayay</span>
-  //         <h1>Learning starts here</h1>
-  //       </div>
-  //       <div className="login-card">
-  //         <h2>Welcome back</h2>
-  //         <p className="login-description">Sign in to continue to your classroom.</p>
-  //         <form>
-  //           <label htmlFor="username">
-  //             Username
-  //           </label>
-  //           <input id="username" type="text" placeholder="Enter your username"></input>
-  //           <label htmlFor='password'>Password</label>
-  //           <input id='password' type='password' placeholder='Enter your password'></input>
-  //           <button type='submit'>Sign in</button>
-  //         </form>
-  //       </div>
-  //     </section>
-  //   </main>
-  // );
 }
 
 export default App;
