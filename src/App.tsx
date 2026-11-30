@@ -1,8 +1,21 @@
 // import './App.css';
-import TeacherDashboard from "./TeacherDashboard";
+// import TeacherDashboard from "./TeacherDashboard";
+import Login from './Login';
+import TeacherSignup from './TeacherSignup';
+import { useState } from 'react';
 
 function App(){
-  return <TeacherDashboard/>;
+    const [currentScreen,setCurrentScreen] = useState<'login' | 'signup'>('login');
+    return (
+    <>
+      {currentScreen === 'login' ? (
+        <Login onCreateAccount={() => setCurrentScreen('signup')}/>
+      ) : (
+        <TeacherSignup onBackToLogin={() => setCurrentScreen('login')}/>
+
+      )}
+    </>
+    );
   // return (
   //   <main className='login-page'>
   //     <header className="brand">
