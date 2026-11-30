@@ -34,11 +34,6 @@ function App(){
         <TeacherSignup onBackToLogin={() => setCurrentScreen('login')}/>
       )}
 
-      {currentScreen === 'signup' && (
-        <TeacherSignup onBackToLogin={() => setCurrentScreen('login')}/>
-
-      )}
-
       {currentScreen ==='dashboard' && (
         <TeacherDashboard/>
       )}

@@ -2,6 +2,7 @@ import './TeacherDashboard.css';
 import {House,Users,UserRound,Settings} from 'lucide-react';
 import { useState } from 'react';
 import Students  from './Students';
+import { supabase } from './supabase';
 
 function HomeScreen(){
     return (
@@ -61,12 +62,18 @@ function HomeScreen(){
                         <h2>Student Leaderboard</h2>
                          <div className='card-icon'>1st</div>
                         <p>See how your students are performing.</p>
+                        <button onClick={handleLogout}>Logout</button>
                     </section>
                 
             </div>
         </div>
     )
 }
+
+async function handleLogout(){
+    await supabase.auth.signOut();
+}
+
 function TeacherDashboard(){
     const [activeTab,setActiveTab] = useState(0);
     const renderScreen = () => {
