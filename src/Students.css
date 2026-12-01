@@ -80,3 +80,13 @@
         grid-template-columns: 1fr;
     }
 }
+
+.form-error{
+    color: #c0392b;
+}
+
+.student-credentials{
+    padding: 20px;
+    border-radius: 16px;
+    background: #fff7df;
+}

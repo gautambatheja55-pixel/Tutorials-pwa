@@ -1,8 +1,65 @@
 import './Students.css';
-import { useState } from 'react';
+import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
+import { supabase } from './supabase';
+
+const initialForm={
+    full_name:'',
+    current_class:'',
+    parent_phone: '',
+    student_phone:'',
+    course:'',
+    class_end_date:''
+};
 
 function Students(){
     const [isAdding, setIsAdding] = useState(false);
+    const [formData, setFormData] = useState(initialForm);
+    const [isSaving,setIsSaving] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+    const [credentials, setCredentials] = useState<{
+        full_name: string;
+        username: string;
+        password: string;
+    } | null>(null);
+
+    function handleChange(
+        event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    ){
+        const {name,value} = event.currentTarget;
+        setFormData(previous => ({
+            ...previous,
+            [name]: value
+        }));
+    }
+
+    async function handleSubmit(event: SyntheticEvent<HTMLFormElement>){
+        event.preventDefault();
+        setIsSaving(true);
+        setErrorMessage('');
+        setCredentials(null);
+        try {
+            const {data,error} = await supabase.functions.invoke(
+                'create-student',
+                {
+                    body:{
+                        ...formData,
+                        current_class: Number(formData.current_class)
+                    }
+                }
+            );
+            if (error) throw error;
+            if (data?.error) throw new Error(data.error);
+            setCredentials(data.student);
+            setFormData(initialForm);
+        } catch (error){
+            console.error('Student creation failed: ',error);
+
+            setErrorMessage(error instanceof Error ? error.message : 'something went wrong');
+
+        } finally {
+            setIsSaving(false);
+        }
+    }
     return (
         <div className='students-screen'>
             <div className='students-heading'>
@@ -25,14 +82,14 @@ function Students(){
                             <p>Enter the information to register a student below</p>
                         </div>
                     <button className="close-registration" onClick={() => setIsAdding(false)}>Finished</button></div>
-                    <form className='student-form'>
+                    <form className='student-form' onSubmit={handleSubmit}>
                         <div className='form-group'>
                             <label>Full Name *</label>
-                            <input type='text' placeholder='name of student' required></input>
+                            <input name="full_name" type='text' placeholder='name of student' value={formData.full_name} onChange={handleChange} required></input>
                         </div>
                         <div className='form-group'>
                             <label>Class *</label>
-                            <select required defaultValue="">
+                            <select name='current_class' value={formData.current_class} onChange={handleChange} required defaultValue="">
                                 <option value="" disabled>select class</option>
                                 <option value="8" >Class 8</option>
                                 <option value="9" >Class 9</option>
@@ -41,18 +98,41 @@ function Students(){
                         </div>
                         <div className='form-group'>
                             <label>Parent's contact *</label>
-                            <input type='tel' placeholder='+91' required></input>
+                            <input type='tel' name='parent_phone' value={formData.parent_phone} onChange={handleChange} placeholder='+91' required></input>
                         </div>
                         <div className='form-group'>
                             <label>Student's contact</label>
-                            <input type='tel' placeholder='Optional'></input>
+                            <input type='tel' name='student_phone' value={formData.student_phone} onChange={handleChange} placeholder='Optional'></input>
+                        </div>
+                        <div className='form-group'>
+                            <label>Course *</label>
+                            <input type='text' name='course' placeholder='subject' value={formData.course} onChange={handleChange} required></input>
                         </div>
                         <div className='form-group'>
                             <label>In this class until *</label>
-                            <input type='date' required></input>
+                            <input type='date' name='class_end_date' value={formData.class_end_date} onChange={handleChange} required></input>
                         </div>
-                        <button type='submit' className='save-student-button'>
-                            Save & Add Next Student
+
+                        {errorMessage && (
+                            <p className='form-error'>{errorMessage}</p>
+                        )}
+
+                        {credentials && (
+                            <div className='student-credentials'>
+                                <h3>Student account created</h3>
+                                <p>{credentials.full_name}</p>
+
+                                <label>Username</label>
+                                <p>{credentials.username}</p>
+
+                                <label>Temporary Password</label>
+                                <p>{credentials.password}</p>
+
+                                <small>Save these credentials and share them with the student. The password will not be shown again.</small>
+                            </div>
+                        )}
+                        <button type='submit' className='save-student-button' disabled={isSaving}>
+                            {isSaving ? 'Creating account...' : 'Save & add next student'}
                         </button>
                     </form></div>
             )}

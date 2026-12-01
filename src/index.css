@@ -84,3 +84,13 @@ form{
   flex-direction: column;
   gap: 12px;
 }
+
+.bottom-nav,
+.bottom-nav * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.nav-item {
+  -webkit-tap-highlight-color: transparent;
+}
