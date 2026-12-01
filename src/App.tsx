@@ -5,15 +5,23 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import TeacherDashboard from './TeacherDashboard';
 
+type Screen = 'checking' | 'login' | 'signup' | 'dashboard' | 'student';
+
 function App(){
-    const [currentScreen,setCurrentScreen] = useState<'checking' | 'login' | 'signup' | 'dashboard'>('checking');
+    const [currentScreen,setCurrentScreen] = useState<Screen>('checking');
+    function getScreenFromSession(session: Awaited<ReturnType<typeof supabase.auth.getSession>>['data']['session']): Screen {
+      if (!session) return 'login';
+      const role= session.user.app_metadata?.role;
+      return role === 'student' ? 'student' : 'dashboard';
+    }
+
     useEffect(() => {
       supabase.auth.getSession().then(({data: {session}}) => {
-        setCurrentScreen(session ? 'dashboard' : 'login');
+        setCurrentScreen(getScreenFromSession(session));
       });
       const {data: {subscription}} =
         supabase.auth.onAuthStateChange((_event, session) => {
-          setCurrentScreen(session ? 'dashboard' : 'login');
+          setCurrentScreen(getScreenFromSession(session));
         });
         return () => subscription.unsubscribe();
     },[]);
@@ -36,6 +44,16 @@ function App(){
 
       {currentScreen ==='dashboard' && (
         <TeacherDashboard/>
+      )}
+
+      {currentScreen === 'student' && (
+        <main>
+          <h1>Student Login Successful</h1>
+          <p>Your student account is authenticated</p>
+          <button onClick={() => supabase.auth.signOut()}>
+            Logout
+          </button>
+        </main>
       )}
       </>
     );

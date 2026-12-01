@@ -11,20 +11,24 @@ function Login({
     const [email, setEmail] = useState('');
     const [password,setPassword] = useState('');
     const [message, setMessage] = useState('');
+    const [username, setUsername] = useState('');
 
     async function handleLogin(e:{ preventDefault:() => void}){
         e.preventDefault();
         setMessage('');
+        const loginEmail = loginType === 'teacher' ? email.trim() : `${username.trim().toLowerCase()}@Students.tutorials.invalid`;
+
         const {data,error} = await supabase.auth.signInWithPassword({
-            email,
+            email: loginEmail,
             password });
         if (error){
             setMessage(error.message);
             return;
         }
         if (data.user){
-            onLoginSuccess;
-        }
+            if (loginType === 'teacher'){
+            onLoginSuccess();
+        }}
     }
     return (
         <main className='login-page'>
@@ -60,9 +64,15 @@ function Login({
                             id='username' 
                             type={loginType === 'teacher' ? 'email' : 'text'}
                             placeholder={loginType === 'teacher' ? 'Enter your email' : 'Enter your username'}
-                            value={loginType === 'teacher' ? email : ''}
-                            onChange={(e) => setEmail(e.target.value)}
-                            />
+                            value={
+                                loginType === 'teacher' ? email : username}
+                            onChange={(e) => {
+                                if (loginType === 'teacher'){
+                                    setEmail(e.target.value);
+                                } else {
+                                    setUsername(e.target.value);
+                                }}}
+                            ></input>
 
                         <label htmlFor='password'>Password</label>
                         <input 
