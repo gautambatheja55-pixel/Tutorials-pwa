@@ -12,7 +12,7 @@ const initialForm={
 };
 
 function Students(){
-    const [isAdding, setIsAdding] = useState(false);
+    const [currentView, setCurrentView] = useState<'main' | 'add' | 'activity'>('main');
     const [formData, setFormData] = useState(initialForm);
     const [isSaving,setIsSaving] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
@@ -62,18 +62,43 @@ function Students(){
     }
     return (
         <div className='students-screen'>
-            <div className='students-heading'>
-                <div>
-                    <span className='card-label'>CLASSROOM DATABASE</span>
-                    <h1>Students: </h1>
+            {currentView === 'main' && (
+                <>
+                    <div className='students-heading'>
+                    <span className='card-label'>Students Tab</span>
+                    
                     <p>Manage your students and their accounts</p>
                 </div>
-                <button className='add-student-button'
-                onClick={()=>setIsAdding(true)}>
-                    Add a new Student
+                <div className='students-section'>
+                    <div className='home-card fees-card student-option' onClick={() => setCurrentView('add')}>
+                        <div className='card-heading'>
+                            <div className='card-icon'>+</div>
+                        </div>
+                          <h2>Add a new student</h2>
+                          <p>Register a student and create their login credentials.</p>
+                            <button className='card-action' type='button'>
+                            Add New Student </button>
+                    
+                    </div>
+                
+            </div>
+
+            <div className='home-card leaderboard-card student-option'
+            onClick={()=> setCurrentView('activity')}>
+                <div className='card-heading'>
+                    <div className='card-icon'>o</div>
+                </div>
+                <h2>Students activity</h2>
+                <p>View recent activity</p>
+                <button className='card-action' type='button'>
+                    View Activity 
                 </button>
             </div>
-            {isAdding && (
+            
+                </>
+            )}
+           
+            {currentView === 'add' && (
                 <div className='registration-container'>
                     <div className='registration-heading'>
                         <div>
@@ -81,7 +106,10 @@ function Students(){
                             <h2>Student Details: </h2>
                             <p>Enter the information to register a student below</p>
                         </div>
-                    <button className="close-registration" onClick={() => setIsAdding(false)}>Finished</button></div>
+                    <button 
+                    className="close-registration"
+                    type='button' 
+                    onClick={() => setCurrentView('main')}>Finished</button></div>
                     <form className='student-form' onSubmit={handleSubmit}>
                         <div className='form-group'>
                             <label>Full Name *</label>

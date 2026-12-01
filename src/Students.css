@@ -35,6 +35,7 @@
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap:20px;
+    margin-bottom: 60px;
 }
 
 .form-group{
@@ -89,4 +90,59 @@
     padding: 20px;
     border-radius: 16px;
     background: #fff7df;
+}
+
+
+.students-screen{
+    width: 100%;
+}
+
+.students-heading {
+    margin-bottom: 28px;
+}
+
+.student-heading h1{
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.student-heading p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.student-sections{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    
+}
+
+.student-option{
+    cursor: pointer;
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.student-option:hover{
+    transform: translateY(-3px);
+}
+
+.student-option .card-action {
+    cursor: pointer;
+}
+
+@media (max-width: 600px){
+    .students-heading {
+        margin-bottom: 24px;
+    }
+}
+
+.students-screen .fees-card {
+    background: #db97f0;
+}
+
+.students-screen .leaderboard-card {
+    background: #c7d889;
+    margin-top: 22px;
+    margin-bottom: 80px;
 }
