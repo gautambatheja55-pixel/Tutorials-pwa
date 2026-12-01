@@ -1,0 +1,112 @@
+.settings-screen{
+    width: 100%;
+}
+
+.settings-heading{
+    margin-bottom: 30px;
+}
+
+.settings-heading h1{
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.settings-heading p{
+    font-size: 14px;
+    margin: 0;
+}
+
+.settings-section{
+    margin-bottom: 30px;
+}
+
+.settings-section-label{
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #858585;
+    margin-bottom: 12px;
+}
+
+.settings-option{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #fffefa;
+    border: 1px solid;
+    border-radius: 17px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.settings-icon{
+    width: 43px;
+    height: 43px;
+    background: #fff1c7;
+    display: grid;
+    place-items: center;
+    color: #85671b;
+    flex-shrink: 0;
+    border-radius: 13px;
+}
+
+.settings-icon svg{
+    width: 21px;
+    height: 21px;
+}
+
+.settings-option-info h3{
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.settings-option-info p{
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+.settings-option > svg{
+    width: 19px;
+    color: #999;
+}
+
+.logout-button{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 19px;
+    border: 1px solid #f1caca;
+    border-radius: 17px;
+    background-color: #fff0f0;
+    color: #c62828;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.logout-button svg:first-child{
+    width: 22px;
+    height: 22px;
+}
+
+.logout-button span{
+    flex: 1;
+    text-align: left;
+}
+
+.settings-version{
+    text-align: center;
+    margin: 28px 0 70px ;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #999;
+}
+
+.settings-option,
+.logout-button{
+    transition: transform 180ms ease;
+}
