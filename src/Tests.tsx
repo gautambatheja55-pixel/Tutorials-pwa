@@ -1,6 +1,7 @@
 import './Tests.css';
 import { useState } from 'react';
 import { ClipboardList, History, ChevronRight, ArrowLeft } from 'lucide-react';
+import { supabase } from './supabase';
 
 function Tests(){
     const [currentView,setCurrentView] = useState<'main' | 'create' | 'past'>('main');
@@ -15,6 +16,62 @@ function Tests(){
         e.target.value='';
     }
 
+    async function handlePublishTest(){
+        const {data: {user}, error}= await supabase.auth.getUser();
+        if (error|| !user){
+            alert('Please login again');
+            return;
+        }
+        const {data: test, error: testError}=await supabase
+        .from('tests')
+        .insert({
+            owner_id: user.id,
+            title: testTitle,
+            target_class: selectedClass,
+            duration_minutes: Number(duration),
+            status: 'draft'
+        })
+        .select('id')
+        .single();
+
+        if (testError){
+            alert(testError.message);
+            return;
+        }
+
+        const uploadedPaths: string[] = [];
+        for (let i =0 ; i < questionImages.length; i++){
+            const file = questionImages[i];
+            const filePath = `${user.id}/${test.id}/page-${i+1}-${test.id}/page-${i+1}-${crypto.randomUUID()}`;
+            uploadedPaths.push(filePath);
+        }
+
+        const imageRecords= uploadedPaths.map((path, index) => ({
+            test_id:test.id,
+            storage_path:path,
+            page_number: index + 1
+        }));
+
+        const {error: imageError} = await supabase
+        .from('test_images')
+        .insert(imageRecords);
+
+        if (imageError){
+            alert(imageError.message);
+            return;
+        }
+
+        const {error: publishError} = await supabase
+        .from('tests')
+        .update({status:'published'})
+        .eq('id', test.id);
+
+        if (publishError){
+            alert(publishError.message);
+            return;
+        }
+        alert('test uploaded!');
+    }
     return (
         <div className='tests-screen'>
             { currentView === 'main' && (
@@ -36,7 +93,7 @@ function Tests(){
                                 </div>
                             </div>
                             <p>Upload test papers and assign task to your students</p>
-                            <button className='card-action' type='button'>
+                            <button className='card-action' type='button' onClick={handlePublishTest}>
                                 Upload <ChevronRight/>
                             </button>
                         </div>
