@@ -43,6 +43,15 @@ function Tests(){
         for (let i =0 ; i < questionImages.length; i++){
             const file = questionImages[i];
             const filePath = `${user.id}/${test.id}/page-${i+1}-${test.id}/page-${i+1}-${crypto.randomUUID()}`;
+            const {error: uploadError} = await supabase
+            .storage
+            .from('test-papers')
+            .upload(filePath,file);
+
+            if (uploadError){
+                alert(uploadError.message);
+                return;
+            }
             uploadedPaths.push(filePath);
         }
 
