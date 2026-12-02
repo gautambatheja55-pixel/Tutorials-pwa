@@ -1,5 +1,5 @@
 import './TeacherDashboard.css';
-import {House,Users,ClipboardList,Settings} from 'lucide-react';
+import {House,Users,ClipboardList,Settings,MegaphoneIcon,Trophy} from 'lucide-react';
 import { useState } from 'react';
 import Students  from './Students';
 import SettingsScreen from './Settings';
@@ -20,20 +20,20 @@ function HomeScreen(){
                                 <span className='card-label'>FINANCIAL OVERVIEW</span>
                                 <h2>Fee Management</h2>
                             </div>
-                            <div className="card-icon">rs</div>
+                            <div className="card-icon">₹</div>
                             </div>
                             <div className='fee-amount'>
-                                <h3>rs20400</h3>
+                                <h3>₹ xxxx</h3>
                                 <span>Collected this month</span>
                             </div>
                             <div className='fee-detals'>
                                 <div>
                                     <span>Collected: </span>
-                                    <span>rs24000</span>
+                                    <span>₹ xxxx</span>
                                 </div>
                                 <div>
                                     <span>Pending: </span>
-                                    <strong>rs5054</strong>
+                                    <strong>₹ xxx</strong>
                                 </div>
                             </div>
                             <button className='card-action'>
@@ -47,7 +47,9 @@ function HomeScreen(){
                                 <span className='card-label'>Classrooom Updates</span>
                                 <h2>Test announcements</h2>
                             </div>
-                            <div className='card-icon'>he</div>
+                            <div className='card-icon'>
+                                <MegaphoneIcon/>
+                            </div>
                         </div>
                         <div className='test-details'>
                             <span className='test-tag'>UPCOMING TEST</span>
@@ -60,9 +62,16 @@ function HomeScreen(){
                     </section>
 
                     <section className='home-card leaderboard-card'>
-                        <h2>Student Leaderboard</h2>
-                         <div className='card-icon'>1st</div>
-                        <p>See how your students are performing.</p>
+                        <div className='card-heading'>
+                            <div>
+                                <span className='card-label'>Competitive</span>
+                                <h2>Student Leaderboard</h2>
+                            </div>
+                         <div className='card-icon'>
+                            <Trophy/>
+                            </div></div>
+                        <p className='detailoflastcard'>See how your students are performing.</p>
+                        <button className='card-action'>See who's rizzing -</button>
                     </section>
                 
             </div>

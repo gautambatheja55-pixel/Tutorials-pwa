@@ -161,29 +161,38 @@ button{
 }
 
 .card-label{
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 800;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.2px;
 }
 
 .home-card h2{
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 16px;
-    margin: 7px 0 ;
+    margin: 19px 0 ;
 }
 
 .fees-card{
     background: #f5df91;
     border: 1px solid #ebd17c;
+    margin-top: 22px;
+    margin-bottom: 22px;
 }
 
 .tests-card{
     background: #9d9bf3;
-    border: 1px solid;
+    border: 1px solid #ebd17c;
+    margin-bottom: 22px;
 }
+
 .leaderboard-card {
-    background: #a9e796;    
+    background: #a9e796;   
+    margin-bottom: 80px; 
+    display: flex;
+    flex-direction: column;
+    
 }
+
 .card-icon{
     width: 44px;
     height: 44px;
@@ -244,11 +253,12 @@ button{
 .card-action{
     border: none;
     background: transparent;
-    color: white;
+    color: rgba(37, 29, 29, 0.904);
     padding: 8px 0 ;
-    font-size: 24px;
+    font-size: 20px;
     letter-spacing: 1.4px;
     margin-top: 7px;
+    font-weight: 800;
 }
 
 .card-action span{

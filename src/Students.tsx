@@ -1,6 +1,7 @@
 import './Students.css';
 import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
 import { supabase } from './supabase';
+import { Activity } from 'lucide-react';
 
 const initialForm={
     full_name:'',
@@ -86,7 +87,9 @@ function Students(){
             <div className='home-card leaderboard-card student-option'
             onClick={()=> setCurrentView('activity')}>
                 <div className='card-heading'>
-                    <div className='card-icon'>o</div>
+                    <div className='card-icon'>
+                        <Activity/>
+                    </div>
                 </div>
                 <h2>Students activity</h2>
                 <p>View recent activity</p>
