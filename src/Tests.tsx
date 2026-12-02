@@ -1,0 +1,144 @@
+import './Tests.css';
+import { useState } from 'react';
+import { ClipboardList, History, ChevronRight, ArrowLeft } from 'lucide-react';
+
+function Tests(){
+    const [currentView,setCurrentView] = useState<'main' | 'create' | 'past'>('main');
+    const [testTitle, setTestTitle] = useState('');
+    const [selectedClass, setSelectedClass] = useState('10');
+    const [duration, setDuration] = useState('60');
+    const [questionImages, setQuestionImages] = useState<File[]>([]);
+
+    function handleImageChange(e: React.ChangeEvent<HTMLInputElement>){
+        const files = Array.from(e.target.files || []);
+        setQuestionImages(previous => [...previous, ...files]);
+        e.target.value='';
+    }
+
+    return (
+        <div className='tests-screen'>
+            { currentView === 'main' && (
+                <>
+                    <div className='tests-heading'>
+                        <span className='card-label'>CLASSROOM ASSESSMENTS</span>
+                        <h1>Tests</h1>
+                        <p>Create tests and track your student's progress.</p>
+                    </div>
+                    <div className='tests-section'>
+                        <div className='home-card fees-card test-option' onClick={() => setCurrentView('create')}>
+                            <div className='card-heading'>
+                                <div>
+                                    <span className='card-label'>NEW ASSESSMENT</span>
+                                    <h2>Create a test</h2>
+                                </div>
+                                <div className='card-icon'>
+                                    <ClipboardList/>
+                                </div>
+                            </div>
+                            <p>Upload test papers and assign task to your students</p>
+                            <button className='card-action' type='button'>
+                                Upload <ChevronRight/>
+                            </button>
+                        </div>
+                        <div className='card-heading'>
+                            <div>
+                                <span className='card-label'>TEST HISTORY</span>
+                                <h2>Past tests</h2>
+                            </div>
+                            <div className='card-icon'>
+                                <History/>
+                            </div>
+                        </div>
+                        <p>View previously published tests and their details</p>
+                        <button className='card-action' type='button'>
+                            View History <ChevronRight/>
+                        </button>
+                    </div>
+                </>
+            )}
+            {currentView !=='main' && (
+                <div className='tests-subpage'>
+                    <button className='tests-back' onClick={() => setCurrentView('main')}>
+                        <ArrowLeft/>
+                        Back to Tests
+                    </button>
+                    
+                    {currentView === 'create' && (
+                        <div className='create-test'>
+                            <span className='card-label'>NEW ASSESSMENT</span>
+                            <h1>Create a test</h1>
+                            <p>Set up a new classroom test</p>
+                            <div className='test-form'>
+                                <div className='test-field'>
+                                    <label>Test Title</label>
+                                    <input 
+                                    type='text'
+                                    placeholder='maths'
+                                    value={testTitle}
+                                    onChange={e => setTestTitle(e.target.value)}/>
+                                </div>
+                        
+                                <div className='test-field'>
+                                    <label>Assign to Class</label>
+                                    <select
+                                    value={selectedClass}
+                                    onChange={e => setSelectedClass(e.target.value)}>
+                                        <option value='8'>Class 8</option>
+                                        <option value='9'>Class 9</option>
+                                        <option value='10'>Class 10</option>
+                                    </select>
+                                </div>
+
+                                <div className='test-field'>
+                                    <label>Test Duration</label>
+                                    <div className='duration-input'>
+                                        <input 
+                                        type='number'
+                                        min='1'
+                                        max='400'
+                                        value={duration}
+                                        onChange={e => setDuration(e.target.value)}/>
+                                        <span>minutes</span>
+                                    </div>
+                                </div>
+
+                                <div className='test-field'>
+                                    <label>Test Paper</label> 
+                                    <p className='field-description'>Upload clear photos of every page of your test paper</p>   
+                                    <label className='upload-area'>Add test photos</label>
+                                    <input type='file' accept='image/jpeg,image/png,image/webp' multiple onChange={handleImageChange} ></input>
+                                    <div className='selected-images'>
+                                        {questionImages.map((file,index) => (
+                                            <div className='selected-image' key={`${file.name}-${index}`}>
+                                                <span>{index + 1}. {file.name}</span>
+                                                <button type='button' onClick={() => setQuestionImages(previous => previous.filter((_,i) => i !== index))}>
+                                                    Remove
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                <button className='publish-test-button' type='button'>Continue</button>
+                        </div>
+                    </div>       
+                    )}
+
+                    {currentView === 'past' && (
+                        <>
+                            <span className='card-label'>TEST HISTORY</span>
+                            <h1>Past Tests</h1>
+                            <p>Your previously published tests will appear here</p>
+                        </>
+                    )}
+                    </div>
+            )}
+            </div>
+    );
+}
+
+export default Tests;
+
+
+
+
+                            

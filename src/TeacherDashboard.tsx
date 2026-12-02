@@ -1,8 +1,9 @@
 import './TeacherDashboard.css';
-import {House,Users,UserRound,Settings} from 'lucide-react';
+import {House,Users,ClipboardList,Settings} from 'lucide-react';
 import { useState } from 'react';
 import Students  from './Students';
 import SettingsScreen from './Settings';
+import Tests from './Tests';
 
 function HomeScreen(){
     return (
@@ -78,7 +79,7 @@ function TeacherDashboard(){
             case 1:
                 return <Students/>
             case 2:
-                return <div>Profile Screen</div>
+                return <Tests/>
             case 3:
                 return <SettingsScreen/>;
             default:
@@ -112,8 +113,8 @@ function TeacherDashboard(){
                         <span>Students</span>
                     </button>
                     <button className={`nav-item ${activeTab == 2 ? 'active' : ''}`} onClick={() => setActiveTab(2)}>
-                        <UserRound/>
-                        <span>Profile</span>
+                        <ClipboardList/>
+                        <span>Tests</span>
                     </button>
                     <button className={`nav-item ${activeTab == 3 ? 'active' : ''}`} onClick={() => setActiveTab(3)}>
                         <Settings/>
