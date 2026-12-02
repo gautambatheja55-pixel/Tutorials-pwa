@@ -1,7 +1,17 @@
 import './Settings.css';
 import {Bell,Palette,ShieldCheck,Info,UserRound,LogOut,ChevronRight} from 'lucide-react';
+import { supabase } from './supabase';
 
 function Settings(){
+
+      async function handleLogout(){
+        const {error} = await supabase.auth.signOut();
+        if (error){
+            alert(error.message);
+            return;
+        }
+    }
+    
     return (
         <div className='settings-screen'>
             <div className='settings-heading'>
@@ -70,7 +80,7 @@ function Settings(){
                     <ChevronRight/>
                 </div>
             </div>
-            <button className='logout-button'>
+            <button className='logout-button' onClick={handleLogout}>
                 <LogOut/>
                 <span>Log Out</span>
                 <ChevronRight/>
