@@ -1,0 +1,265 @@
+.dashboard{
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #ffffff;
+    padding: 28px 6%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 115px;
+}
+
+.dashboard-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.dashboard-welcome p {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px){
+    .dashboard{
+        padding: 22px 20px;
+    }
+    .dashboard-content{
+        margin: 40px auto;
+    }
+}
+
+button{
+    touch-action: manipulation;
+}
+
+.ambient-background{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ambient-blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.65;
+}
+
+.blob-blue{
+    background:rgb(251, 255, 0);
+    bottom:-200px ;
+    left: -200px;
+}
+
+.blob-purple {
+    background: rgb(233, 219, 24);
+    bottom: -200px;
+    right: -200px;
+}
+.bottom-nav{
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 480px);
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(5px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    border: 1px solid;
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(31,45,80,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+    z-index: 100;
+}
+
+.nav-indicator{
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: calc((100% - 16px)/4);
+    border-radius: 15px;
+    transition: transform 400ms cubic-bezier(0.22,1,0.36,1);
+    pointer-events: none;
+    background: black;
+}
+
+.nav-item {
+    z-index: 1;
+    position: relative;
+    border: none;
+    background:transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 4px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 250ms ease;
+}
+
+.nav-item svg{
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.9;
+}
+
+.nav-item.active {
+    color:#ffffff;
+}
+
+.home-card h2{
+    font-family: sans-serif;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.home-screen{
+    width: 100%;
+}
+
+.home-sections{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 22px;
+}
+
+.home-card {
+    width: 100%;
+    padding: 24px;
+    border-radius: 22px;
+}
+
+.home-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.card-heading {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+
+.card-label{
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.home-card h2{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    margin: 19px 0 ;
+}
+
+.fees-card{
+    background: #f5df91;
+    border: 1px solid #ebd17c;
+    margin-top: 22px;
+    margin-bottom: 22px;
+}
+
+.tests-card{
+    background: #9d9bf3;
+    border: 1px solid #ebd17c;
+    margin-bottom: 22px;
+}
+
+.leaderboard-card {
+    background: #a9e796;   
+    margin-bottom: 80px; 
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.card-icon{
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.55);
+    font-size: 23px;
+}
+
+.fee-amount{
+    margin: 25px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fee-amount h3{
+    font-size: 32px;
+    margin: 0;
+    color: #000000;
+}
+
+.fee-amount span,
+.fee-details span{
+    font-size: 12px;
+    color: #000000;
+}
+
+.fee-details {
+    display: flex;
+    flex-direction: column;
+    gap:5px;
+}
+
+.test-details {
+    margin: 24px 0;
+}
+
+.test-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #020202;
+}
+
+.test-details h3 {
+    font-size: 32px;
+    margin: 9px 0 5px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.test-details p {
+    color: #000000;
+}
+
+.card-action{
+    border: none;
+    background: transparent;
+    color: rgba(37, 29, 29, 0.904);
+    padding: 8px 0 ;
+    font-size: 20px;
+    letter-spacing: 1.4px;
+    margin-top: 7px;
+    font-weight: 800;
+}
+
+.card-action span{
+    margin-left: 6px;
+}
